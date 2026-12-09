@@ -11,7 +11,17 @@ import os
 ENTRY = "Friday 5pm deploy broke checkout; reverted"
 
 
+def _validate(line: str) -> None:
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(line) <= 100:
+        raise ValueError("entry must be 1-100 characters")
+    if not line.strip():
+        raise ValueError("entry must not be only whitespace")
+
+
 def main() -> None:
+    _validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
